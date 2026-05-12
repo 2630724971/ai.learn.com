@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant.modules.order.mapper.OrderMapper">
+
+    <select id="selectOrderPage" resultType="com.restaurant.modules.order.entity.Order">
+        SELECT * FROM `order`
+        WHERE deleted = 0
+        <if test="status != null">AND status = #{status}</if>
+        <if test="orderType != null">AND order_type = #{orderType}</if>
+        <if test="orderNo != null and orderNo != ''">AND order_no LIKE CONCAT('%', #{orderNo}, '%')</if>
+        <if test="startTime != null and startTime != ''">AND create_time >= #{startTime}</if>
+        <if test="endTime != null and endTime != ''">AND create_time &lt;= #{endTime}</if>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,118 @@
+@use './variables.scss' as *;
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $text-primary;
+  background-color: $bg-base;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Element Plus 主题覆盖 ===== */
+:root {
+  --el-color-primary: #{$primary};
+  --el-color-primary-light-3: #{$primary-light};
+  --el-color-primary-light-5: #{$primary-lighter};
+  --el-border-radius-base: #{$border-radius-sm};
+  --el-font-family: #{$font-family};
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C0C4CC; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #909399; }
+
+/* ===== 通用工具类 ===== */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-1 { flex: 1; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+
+.text-primary { color: $primary !important; }
+.text-success { color: $success !important; }
+.text-warning { color: $warning !important; }
+.text-danger { color: $danger !important; }
+.text-info { color: $info !important; }
+.text-secondary { color: $text-secondary !important; }
+
+.bold { font-weight: 600; }
+.nowrap { white-space: nowrap; }
+
+/* ===== 卡片样式 ===== */
+.card {
+  background: $bg-white;
+  border-radius: $border-radius;
+  box-shadow: $shadow-sm;
+  padding: 20px;
+}
+
+/* ===== 页面容器 ===== */
+.page-container {
+  padding: 20px;
+  min-height: 100%;
+
+  .page-header {
+    margin-bottom: 20px;
+
+    .page-title {
+      font-size: $font-size-lg;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 4px;
+    }
+
+    .page-desc {
+      font-size: $font-size-sm;
+      color: $text-secondary;
+      margin: 0;
+    }
+  }
+}
+
+/* ===== 动画 ===== */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.2s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+.slide-fade-enter-active {
+  transition: all 0.25s ease-out;
+}
+.slide-fade-leave-active {
+  transition: all 0.2s cubic-bezier(1, 0.5, 0.8, 1);
+}
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+/* ===== NProgress ===== */
+#nprogress .bar { background: $primary !important; }
+#nprogress .peg { box-shadow: 0 0 10px $primary, 0 0 5px $primary !important; }
+
+/* ===== 状态标签颜色 ===== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.pending    { background: #FFF7E6; color: $warning; }
+  &.paid       { background: #EEF5FF; color: $info; }
+  &.accepted   { background: #F0F9FF; color: #0EA5E9; }
+  &.making     { background: #FFF3CD; color: #D97706; }
+  &.completed  { background: #F0FDF4; color: $success; }
+  &.cancelled  { background: #F5F5F5; color: $text-secondary; }
+  &.refunded   { background: #FFF0F0; color: $danger; }
+}

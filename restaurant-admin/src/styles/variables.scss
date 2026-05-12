@@ -1,0 +1,47 @@
+// 品牌主色
+$primary: #FF6B35;
+$primary-light: #FF8C5A;
+$primary-lighter: #FFA07A;
+$primary-dark: #E55A25;
+
+// 背景色
+$bg-base: #F5F6F8;
+$bg-white: #FFFFFF;
+$bg-dark: #1A1A2E;
+$bg-sidebar: #1E2235;
+$bg-sidebar-hover: #2A3050;
+
+// 文字色
+$text-primary: #303133;
+$text-regular: #606266;
+$text-secondary: #909399;
+$text-white: #FFFFFF;
+
+// 功能色
+$success: #67C23A;
+$warning: #E6A23C;
+$danger: #F56C6C;
+$info: #409EFF;
+
+// 边框
+$border-color: #EBEEF5;
+$border-radius: 8px;
+$border-radius-sm: 4px;
+$border-radius-lg: 12px;
+
+// 阴影
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+
+// 字体
+$font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-md: 16px;
+$font-size-lg: 20px;
+
+// 布局
+$sidebar-width: 240px;
+$sidebar-collapsed-width: 64px;
+$header-height: 60px;

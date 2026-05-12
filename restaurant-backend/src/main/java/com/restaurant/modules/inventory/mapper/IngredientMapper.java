@@ -1,0 +1,9 @@
+package com.restaurant.modules.inventory.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.restaurant.modules.inventory.entity.Ingredient;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public interface IngredientMapper extends BaseMapper<Ingredient> {
+}

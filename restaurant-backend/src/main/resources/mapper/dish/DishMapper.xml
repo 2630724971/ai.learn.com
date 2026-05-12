@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.restaurant.modules.dish.mapper.DishMapper">
+
+    <select id="selectPageWithCategory" resultType="com.restaurant.modules.dish.entity.Dish">
+        SELECT d.* FROM dish d
+        WHERE d.deleted = 0
+        <if test="categoryId != null">AND d.category_id = #{categoryId}</if>
+        <if test="name != null and name != ''">AND d.name LIKE CONCAT('%', #{name}, '%')</if>
+        <if test="status != null">AND d.status = #{status}</if>
+        ORDER BY d.sort_order ASC, d.create_time DESC
+    </select>
+
+</mapper>
